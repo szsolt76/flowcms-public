@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice">
+<rect width="1440" height="180" fill="#26302b"/>
+<path d="M0 70c120-28 230-40 360-26s220 40 360 26 260-60 400-52 220 34 320 26v136H0z" fill="#2f3f35"/>
+<g fill="#2f3f35"><path d="M210 60l20-52 20 52z"/><path d="M238 64l14-38 14 38z"/><path d="M1080 40l22-58 22 58z"/><path d="M1112 46l16-42 16 42z"/></g>
+<path d="M0 112c160-36 300-30 440-8s260 30 400 0 300-50 440-36 120 22 160 22v90H0z" fill="#354a3d"/>
+<g fill="#354a3d"><path d="M560 112l18-48 18 48z"/><path d="M590 114l13-34 13 34z"/><path d="M1300 104l17-46 17 46z"/></g>
+<path d="M0 150c200-22 360-16 520 0s340 22 520 0 300-22 400-14v44H0z" fill="#2b3830"/>
+</svg>

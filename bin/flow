@@ -1,0 +1,78 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+// FlowCMS parancssori eszköz. Használat: php bin/flow <parancs>
+if (PHP_SAPI !== 'cli') { exit(1); }
+$root = dirname(__DIR__);
+require $root . '/src/autoload.php';
+
+use Flow\Content\StaticCache;
+use Flow\Database\Connection;
+use Flow\Database\Migrator;
+use Flow\Security\Password;
+
+$cmd = $argv[1] ?? 'help';
+$config = is_file("$root/config/config.php") ? require "$root/config/config.php" : null;
+$needConfig = static function () use ($config): array {
+    if ($config === null) { fwrite(STDERR, "Nincs config/config.php – előbb futtasd a telepítőt (/install).\n"); exit(1); }
+    return $config;
+};
+
+// Jelszó bekérése kiírás nélkül (Linux/macOS); ha nincs terminál, sima beolvasás.
+$ask = static function (string $prompt): string {
+    echo $prompt;
+    $tty = stream_isatty(STDIN);
+    if ($tty) system('stty -echo');
+    $v = rtrim((string)fgets(STDIN), "\r\n");
+    if ($tty) { system('stty echo'); echo "\n"; }
+    return $v;
+};
+
+switch ($cmd) {
+    case 'migrate':
+        $ran = (new Migrator(new Connection($needConfig()['db']), "$root/migrations"))->migrate();
+        echo $ran ? "Lefuttatva: " . implode(', ', $ran) . "\n" : "Nincs új migráció.\n";
+        break;
+    case 'cache:clear':
+        (new StaticCache("$root/public/static"))->flush();
+        echo "Statikus gyorsítótár törölve.\n";
+        break;
+    case 'user:list':
+        $db = new Connection($needConfig()['db']);
+        foreach ($db->all('SELECT id, email, name, role FROM users ORDER BY id') as $u) {
+            printf("  #%d  %-30s %-20s %s\n", $u['id'], $u['email'], $u['name'], $u['role']);
+        }
+        break;
+
+    case 'user:password':
+        // Jelszó visszaállítása; a sikertelen belépési próbálkozások zárolását is feloldja.
+        $db = new Connection($needConfig()['db']);
+        $email = mb_strtolower(trim($argv[2] ?? ''));
+        if ($email === '') {
+            $users = $db->all('SELECT email FROM users ORDER BY id');
+            if (count($users) !== 1) { fwrite(STDERR, "Add meg az e-mail címet: php bin/flow user:password <e-mail>\n(php bin/flow user:list kilistázza a felhasználókat)\n"); exit(1); }
+            $email = (string)$users[0]['email'];
+        }
+        if (!$db->value('SELECT id FROM users WHERE email = ?', [$email])) { fwrite(STDERR, "Nincs ilyen felhasználó: {$email}\n"); exit(1); }
+        $pw = $ask('Új jelszó (min. 12 karakter): ');
+        if (!Password::isStrongEnough($pw)) { fwrite(STDERR, "Túl rövid jelszó.\n"); exit(1); }
+        if ($ask('Új jelszó még egyszer: ') !== $pw) { fwrite(STDERR, "A két jelszó nem egyezik.\n"); exit(1); }
+        $db->run('UPDATE users SET password_hash = ?, updated_at = ? WHERE email = ?', [Password::hash($pw), time(), $email]);
+        $db->run('DELETE FROM login_attempts');
+        echo "Kész: {$email} jelszava frissítve, a belépési zárolás feloldva.\n";
+        break;
+
+    case 'user:unlock':
+        (new Connection($needConfig()['db']))->run('DELETE FROM login_attempts');
+        echo "A belépési zárolás feloldva.\n";
+        break;
+
+    default:
+        echo "FlowCMS " . trim((string)@file_get_contents("$root/VERSION")) . " – parancsok:\n"
+            . "  migrate                  adatbázis-migrációk futtatása\n"
+            . "  cache:clear              statikus HTML-gyorsítótár törlése\n"
+            . "  user:list                felhasználók listája\n"
+            . "  user:password [e-mail]   jelszó visszaállítása (és zárolás feloldása)\n"
+            . "  user:unlock              sikertelen belépések miatti zárolás feloldása\n";
+}

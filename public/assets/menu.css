@@ -1,0 +1,139 @@
+/*
+ * FlowCMS menük. Minden menü saját osztályokat kap a stílusbeállításaiból (fm-size-l, fm-fx-pill…),
+ * a színek pedig CSS-változókból jönnek (--fm-c, --fm-ch…; menünként szűkített szabályban).
+ * Alapértékek: a fejléc/lábléc témaszínei (--fm-pc, --fm-pch: csak a felső szinten), a téma menüszínei (--mn-*), végül a téma színei.
+ * Ugyanezt a fájlt használja a menüszerkesztő élő előnézete is.
+ */
+.fm{--fm-c0:var(--mn-c,var(--fg,#1d2330));--fm-ch0:var(--mn-ch,var(--accent,#2f6fed));--fm-c:var(--fm-pc,var(--fm-c0));--fm-ch:var(--fm-pch,var(--fm-ch0));
+  --fm-ca:var(--fm-pch,var(--mn-ca,var(--fm-ch0)));--fm-ac:var(--fm-ch0);--fm-acp:var(--fm-pch,var(--fm-ac));--fm-sb:var(--mn-sb,var(--bg,#fff));--fm-sc:var(--mn-sc,var(--fm-c0));--fm-sch:var(--fm-ch0);
+  --fm-gap:.25rem;--fm-px:.75rem;--fm-py:.45rem;position:relative;line-height:1.4}
+.fm-menu,.fm-sub{list-style:none;margin:0;padding:0}
+.fm-menu{display:flex;flex-wrap:wrap;gap:var(--fm-gap);align-items:center}
+.fm--v .fm-menu{flex-direction:column;align-items:stretch}
+.fm-al-center .fm-menu{justify-content:center}.fm-al-end .fm-menu{justify-content:flex-end}.fm-al-between .fm-menu{justify-content:space-between}
+.fm--v.fm-al-center .fm-link{text-align:center}.fm--v.fm-al-end .fm-link{text-align:right}
+.fm-item{position:relative}
+.fm-link{position:relative;display:block;padding:var(--fm-py) var(--fm-px);color:var(--fm-c);text-decoration:none;border-radius:6px;
+  transition:color .2s,background-color .2s,transform .2s,opacity .2s,box-shadow .2s}
+.fm-link:hover,.fm-link:focus-visible,.fm-item.fm-state-hover>.fm-link{color:var(--fm-ch);background:var(--fm-bh,var(--mn-bh,transparent))}
+.fm-link[aria-current=page],.fm-item.fm-state-active>.fm-link{color:var(--fm-ca);background:var(--fm-ba,transparent)}
+.fm-link:focus-visible{outline:2px solid var(--fm-ac);outline-offset:2px}
+/* méret, vastagság, betű, térköz */
+.fm-size-s{font-size:.875rem}.fm-size-m{font-size:1rem}.fm-size-l{font-size:1.15rem}.fm-size-xl{font-size:1.35rem}
+.fm-w-400 .fm-link{font-weight:400}.fm-w-500 .fm-link{font-weight:500}.fm-w-600 .fm-link{font-weight:600}.fm-w-700 .fm-link{font-weight:700}
+.fm-upper .fm-menu>.fm-item>.fm-link{text-transform:uppercase;letter-spacing:.06em;font-size:.92em}
+.fm-sp-s{--fm-gap:.1rem;--fm-px:.5rem;--fm-py:.3rem}.fm-sp-l{--fm-gap:.6rem;--fm-px:1.1rem;--fm-py:.65rem}
+
+/* ---- effektek (csak a főmenü pontjain) ---- */
+.fm-menu>.fm-item>.fm-link::after{content:"";position:absolute;left:var(--fm-px);right:var(--fm-px);height:2px;background:var(--fm-acp);border-radius:2px;opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.fm-fx-underline .fm-menu>.fm-item>.fm-link::after,.fm-fx-underline-slide .fm-menu>.fm-item>.fm-link::after,.fm-fx-underline-center .fm-menu>.fm-item>.fm-link::after{bottom:calc(var(--fm-py) - 4px)}
+.fm-fx-overline .fm-menu>.fm-item>.fm-link::after{top:calc(var(--fm-py) - 4px)}
+.fm-fx-underline-slide .fm-menu>.fm-item>.fm-link::after{transform:scaleX(0);transform-origin:left;opacity:1}
+.fm-fx-underline-center .fm-menu>.fm-item>.fm-link::after,.fm-fx-overline .fm-menu>.fm-item>.fm-link::after{transform:scaleX(0);transform-origin:center;opacity:1}
+:is(.fm-fx-underline,.fm-fx-underline-slide,.fm-fx-underline-center,.fm-fx-overline) .fm-menu>.fm-item>:is(.fm-link:hover,.fm-link:focus-visible,.fm-link[aria-current=page])::after,
+:is(.fm-fx-underline,.fm-fx-underline-slide,.fm-fx-underline-center,.fm-fx-overline) .fm-menu>.fm-item:is(.fm-state-hover,.fm-state-active)>.fm-link::after{transform:none;opacity:1}
+.fm-fx-pill .fm-menu>.fm-item>.fm-link{border-radius:999px}
+.fm-fx-pill .fm-menu>.fm-item>:is(.fm-link:hover,.fm-link:focus-visible),.fm-fx-pill .fm-menu>.fm-item.fm-state-hover>.fm-link{background:var(--fm-bh,var(--mn-bh,#2f6fed1a))}
+.fm-fx-pill .fm-menu>.fm-item>.fm-link[aria-current=page],.fm-fx-pill .fm-menu>.fm-item.fm-state-active>.fm-link{background:var(--fm-ba,var(--fm-bh,var(--mn-bh,#2f6fed1a)))}
+.fm-fx-outline .fm-menu>.fm-item>.fm-link{border-radius:999px}
+.fm-fx-outline .fm-menu>.fm-item>:is(.fm-link:hover,.fm-link:focus-visible,.fm-link[aria-current=page]),.fm-fx-outline .fm-menu>.fm-item:is(.fm-state-hover,.fm-state-active)>.fm-link{box-shadow:inset 0 0 0 2px var(--fm-acp)}
+.fm-fx-lift .fm-menu>.fm-item>:is(.fm-link:hover,.fm-link:focus-visible),.fm-fx-lift .fm-menu>.fm-item.fm-state-hover>.fm-link{transform:translateY(-3px)}
+.fm-fx-dim .fm-menu:hover>.fm-item>.fm-link{opacity:.45}.fm-fx-dim .fm-menu:hover>.fm-item>.fm-link:hover,.fm-fx-dim .fm-menu>.fm-item>.fm-link:focus-visible{opacity:1}
+
+/* ---- almenük ---- */
+.fm-sub .fm-link{color:var(--fm-sc)}
+.fm-sub .fm-link:hover,.fm-sub .fm-link:focus-visible,.fm-sub .fm-item.fm-state-hover>.fm-link{color:var(--fm-sch);background:var(--fm-bh,var(--mn-bh,#1d23300a))}
+.fm--h .fm-sub{position:absolute;top:100%;left:0;min-width:13rem;background:var(--fm-sb);border:1px solid #1d23301a;border-radius:10px;box-shadow:0 10px 30px #0000001f;padding:.35rem;z-index:50;
+  opacity:0;visibility:hidden;transition:opacity .18s,transform .22s cubic-bezier(.2,.7,.2,1),visibility .18s}
+.fm--h .fm-sub .fm-sub{top:-.35rem;left:100%}
+.fm-al-end.fm--h .fm-menu>.fm-item:last-child>.fm-sub{left:auto;right:0}
+.fm-dd-slide.fm--h .fm-sub{transform:translateY(10px)}.fm-dd-scale.fm--h .fm-sub{transform:scale(.94);transform-origin:top left}.fm-dd-none.fm--h .fm-sub{transition:none}
+.fm--h .fm-item:is(:hover,:focus-within,.fm-state-open)>.fm-sub{opacity:1;visibility:visible;transform:none}
+.fm--h .fm-has-sub>.fm-link>.fm-label::after{content:"";display:inline-block;margin-left:.45rem;border:4px solid transparent;border-top-color:currentColor;border-bottom-width:0;vertical-align:middle;transform:translateY(-1px)}
+.fm--h .fm-sub .fm-has-sub>.fm-link>.fm-label::after{border:4px solid transparent;border-left-color:currentColor;border-right-width:0;float:right;margin-top:.5em}
+.fm--v .fm-sub{padding-left:1rem}
+
+/* ---- ikon, leírás, címke a menüpontokon ---- */
+.fm-link{display:flex;align-items:center;gap:.5rem}
+.fm--v.fm-al-center .fm-link{justify-content:center}.fm--v.fm-al-end .fm-link{justify-content:flex-end}
+.fm--h .fm-has-mega:not(.fm-mega-w-auto){position:static}
+.fm-icon{width:1.15em;height:1.15em;flex:none;color:var(--fm-ac)}
+.fm-text{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.fm-desc{font-size:.82em;font-weight:400;opacity:.72;line-height:1.35;text-transform:none;letter-spacing:0}
+.fm-badge{display:inline-block;margin-left:.45rem;padding:.05rem .45rem;border-radius:999px;background:var(--fm-ac);color:#fff;font-size:.68em;font-weight:600;line-height:1.5;vertical-align:.15em;text-transform:none;letter-spacing:0}
+.fm-sub .fm-link{align-items:flex-start}.fm-sub .fm-icon{margin-top:.15em}
+
+/* ---- mega menü: széles legördülő panel (oszlopok az almenüből, vagy blokkokból épített panel) ---- */
+.fm--h .fm-mega{position:absolute;top:100%;left:var(--mega-x,0);width:var(--mega-w,100%);z-index:55;padding-top:.5rem;
+  opacity:0;visibility:hidden;transition:opacity .18s,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .18s}
+.fm--h .fm-mega-w-auto>.fm-mega{left:var(--mega-x,0);width:min(44rem,92vw)}
+.fm-al-end.fm--h .fm-mega-w-auto>.fm-mega,.fm-al-end.fm--h .fm-menu>.fm-item:last-child.fm-mega-w-auto>.fm-mega{left:auto;right:0}
+.fm-mega-inner{background:var(--fm-sb);color:var(--fm-sc);border:1px solid #1d23301a;border-radius:12px;box-shadow:0 18px 40px #00000024;overflow:hidden;text-align:left}
+.fm--h .fm-mega-w-content>.fm-mega>.fm-mega-inner{max-width:var(--max,1100px);margin:0 auto}
+.fm--h .fm-mega-w-full>.fm-mega{padding-top:0}.fm--h .fm-mega-w-full>.fm-mega>.fm-mega-inner{border-radius:0;border-left:0;border-right:0}
+.fm-dd-slide.fm--h .fm-mega{transform:translateY(10px)}.fm-dd-scale.fm--h .fm-mega{transform:scale(.97);transform-origin:top center}.fm-dd-none.fm--h .fm-mega{transition:none}
+.fm--h .fm-has-mega:is(:hover,:focus-within,.fm-state-open)>.fm-mega{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.fm--h .fm-has-mega.is-closed>.fm-mega{opacity:0;visibility:hidden}
+.fm-mega-grid{list-style:none;margin:0;padding:1.25rem 1.5rem;display:grid;gap:1.25rem 1.75rem;grid-template-columns:repeat(var(--mega-cols,4),minmax(0,1fr))}
+.fm-mega-c-2{--mega-cols:2}.fm-mega-c-3{--mega-cols:3}.fm-mega-c-4{--mega-cols:4}.fm-mega-c-5{--mega-cols:5}.fm-mega-c-6{--mega-cols:6}
+.fm-mega-w-auto .fm-mega-grid{grid-template-columns:repeat(min(var(--mega-cols,4),3),minmax(0,1fr))}
+.fm-mega-head{display:flex;align-items:center;gap:.5rem;font-weight:700;padding:.35rem .5rem;margin-bottom:.25rem;color:var(--fm-sc);border-bottom:1px solid #1d233014}
+a.fm-mega-head:hover{color:var(--fm-sch)}
+.fm-mega .fm-mega-head .fm-label::after,.fm-mega .fm-has-sub>.fm-link>.fm-label::after{display:none}
+.fm-mega-list{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.fm-mega-list .fm-link{color:var(--fm-sc);padding:.45rem .5rem;align-items:flex-start}
+.fm-mega-list .fm-link:hover,.fm-mega-list .fm-link:focus-visible{color:var(--fm-sch);background:var(--fm-bh,var(--mn-bh,#1d23300a))}
+.fm-mega-list .fm-icon{margin-top:.15em}
+.fm-mega .fm-menu>.fm-item>.fm-link::after{display:none}
+.fm-mega--part .fm-mega-inner>.site-mega{border-radius:inherit}
+/* a panelen belüli menük a saját stílusukat használják; ne nyíljanak tovább felfelé */
+.fm-mega{--fm-pc:initial;--fm-pch:initial;--fm-acp:var(--fm-ac);--pt-fg:initial;--pt-bg:initial}
+.fm-mega .site-mega:not(.part-has-color){--part-fg:initial}.fm-mega .fm{--fm-sb:transparent}
+/* szerkesztő-vászon: a panel a fejléc alatt, lenyitva */
+.mega-canvas{padding:1rem 0 3rem}.mega-canvas-note{color:#6b7280;font-size:.85rem;margin:0 0 .75rem}
+.fm-mega-preview>.site-mega{border:1px solid #1d23301a;border-radius:12px;box-shadow:0 18px 40px #00000024;background:var(--part-bg,#fff)}
+.fm-mega-preview>.site-mega>.part-inner{min-height:8rem}
+
+/* ---- mobil menügomb (JS nélkül a menü egyszerűen kinyitva látszik) ---- */
+.fm-toggle{display:none;align-items:center;gap:.5rem;background:none;border:1px solid #1d233026;border-radius:8px;padding:.45rem .7rem;font:inherit;color:var(--fm-c);cursor:pointer}
+.fm-toggle-icon,.fm-toggle-icon::before,.fm-toggle-icon::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.fm-toggle-icon::before,.fm-toggle-icon::after{content:"";position:absolute;left:0}.fm-toggle-icon::before{top:-6px}.fm-toggle-icon::after{top:6px}
+.fm-toggle[aria-expanded=true] .fm-toggle-icon{background:transparent}
+.fm-toggle[aria-expanded=true] .fm-toggle-icon::before{transform:translateY(6px) rotate(45deg)}.fm-toggle[aria-expanded=true] .fm-toggle-icon::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:760px){
+  .fm-js .fm-mob-toggle .fm-toggle{display:inline-flex}
+  .fm-js .fm-mob-toggle>.fm-menu{display:none}
+  .fm-js .fm-mob-toggle.is-open>.fm-menu{--fm-c:var(--fm-c0);--fm-ch:var(--fm-ch0);--fm-ca:var(--mn-ca,var(--fm-ch0));--fm-acp:var(--fm-ac);display:flex;flex-direction:column;align-items:stretch;position:absolute;right:0;top:calc(100% + .5rem);min-width:16rem;z-index:60;
+    background:var(--fm-sb);border-radius:10px;box-shadow:0 12px 30px #00000026;padding:.5rem}
+  .site-header .fm-mob-toggle{position:static}.fm-js .site-header .fm-mob-toggle.is-open>.fm-menu{left:0;right:0;top:100%;border-radius:0}
+  .fm-mob-toggle .fm-sub,.fm-mob-toggle .fm-sub .fm-sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 0 1rem;min-width:0;background:none}
+  .fm-mob-toggle .fm-has-sub>.fm-link>.fm-label::after{display:none}
+  .fm-mob-toggle .fm-mega{position:static;opacity:1;visibility:visible;transform:none;width:auto;padding:0 0 0 .5rem}
+  .fm-mob-toggle .fm-mega-inner{border:0;box-shadow:none;background:none;border-radius:0}
+  .fm-mob-toggle .fm-mega-grid{grid-template-columns:1fr;padding:.25rem 0;gap:.5rem}
+}
+@media (max-width:760px){.fm-mega-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.fm-mega-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fm--h .fm-mega{transition:none}}
+
+/* ---- kereső a menü végén ---- */
+.fm-search{display:flex;align-items:center;margin-left:auto}
+.fm--v .fm-search{margin-left:0;padding:var(--fm-py) var(--fm-px)}
+.fm-search .b-search{margin:0;color:var(--fm-c)}
+.fm-search--field .b-search{width:220px;max-width:100%}
+.fm--v .fm-search--field .b-search{width:auto}
+.fm-search--field .b-search-field input{padding:.35rem 0}
+.fm-search--icon .b-search-pop{right:0;left:auto;transform:none}
+.fm-cart{display:flex;align-items:center}
+.fm-search+.fm-cart{margin-left:0}
+.fm--h .fm-menu>.fm-cart:not(.fm-search+.fm-cart){margin-left:auto}
+.fm-cart .sh-cartlink{color:var(--fm-c,inherit);padding:var(--fm-py,.4rem) var(--fm-px,.6rem)}
+.fm-cart .sh-cartlink:hover{color:var(--fm-ch,inherit)}
+.fm--v .fm-cart{padding:0}
+.fm-cart-mob{display:none}
+@media (max-width:760px){
+  .fm-js .fm-mob-toggle .fm-cart-mob{display:inline-flex;align-items:center;margin-left:auto}
+  .fm-js .fm-mob-toggle .fm-cart-mob .sh-cartlink{color:var(--fm-c0,inherit);padding:.4rem .6rem}
+  .fm-js .fm-mob-toggle>.fm-menu>.fm-cart{display:none}
+  .fm-js .fm-mob-toggle:has(.fm-cart-mob){display:flex;align-items:center;gap:.25rem}
+}

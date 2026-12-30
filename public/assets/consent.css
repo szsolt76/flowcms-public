@@ -1,0 +1,68 @@
+/* FlowCMS süti-hozzájárulás. Minden szín / méret CSS-változó (a beállításokból). */
+.fc-root{--fc-bg:#fff;--fc-fg:#1d2330;--fc-ac:#2f6fed;--fc-acfg:#fff;--fc-b2:#e8ecf3;--fc-b2fg:#1d2330;--fc-ov:#0f172a80;--fc-r:14px;--fc-br:8px;--fc-w:440px;--fc-ad:400ms;--fc-ease:cubic-bezier(.2,.8,.2,1);
+  position:fixed;z-index:2147483000;font-size:15px;line-height:1.5;color:var(--fc-fg)}
+.fc-box{background:var(--fc-bg);color:var(--fc-fg);padding:1.25rem 1.4rem;border-radius:var(--fc-r);display:grid;gap:.6rem;position:relative;
+  animation:fc-soft var(--fc-ad) var(--fc-ease) both}
+.fc-shadow-s .fc-box{box-shadow:0 4px 16px #0000001f}.fc-shadow-m .fc-box{box-shadow:0 12px 36px #0000002e}.fc-shadow-l .fc-box{box-shadow:0 24px 64px #00000047}
+.fc-title{margin:0;font-weight:700;font-size:1.05rem}.fc-msg{margin:0;font-size:.92rem;opacity:.9}.fc-msg a{color:inherit;text-decoration:underline}
+/* elhelyezés */
+.fc-bar-bottom{left:0;right:0;bottom:0;padding:.75rem}.fc-bar-top{left:0;right:0;top:0;padding:.75rem}
+.fc-bar-bottom .fc-box,.fc-bar-top .fc-box{max-width:1200px;margin:auto;grid-template-columns:1fr auto;align-items:center;column-gap:1.5rem}
+.fc-bar-bottom .fc-title,.fc-bar-top .fc-title,.fc-bar-bottom .fc-msg,.fc-bar-top .fc-msg,.fc-bar-bottom .fc-prefs,.fc-bar-top .fc-prefs{grid-column:1}
+.fc-bar-bottom .fc-actions,.fc-bar-top .fc-actions{grid-column:2;grid-row:1 / span 3;align-self:center}
+.fc-box-left{left:1rem;bottom:1rem;width:min(var(--fc-w),calc(100vw - 2rem))}.fc-box-right{right:1rem;bottom:1rem;width:min(var(--fc-w),calc(100vw - 2rem))}
+.fc-modal{inset:0;display:grid;place-items:center;padding:1rem}.fc-modal .fc-box{width:min(var(--fc-w),100%);max-height:calc(100vh - 2rem);overflow:auto}
+.fc-overlay{position:fixed;inset:0;background:var(--fc-ov);animation:fc-fade var(--fc-ad) ease both}
+.fc-lock{overflow:hidden}
+/* gombok */
+.fc-actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+.fc-btn{font:inherit;font-weight:600;font-size:.9rem;padding:.6rem 1.1rem;border-radius:var(--fc-br);border:2px solid transparent;cursor:pointer;line-height:1.2}
+.fc-btn--primary{background:var(--fc-ac);color:var(--fc-acfg)}
+.fc-btn--secondary{background:var(--fc-b2);color:var(--fc-b2fg)}
+.fc-btn--link{background:none;color:inherit;text-decoration:underline;padding-inline:.4rem}
+.fc-btn-outline .fc-btn--primary{background:transparent;color:var(--fc-ac);border-color:var(--fc-ac)}
+.fc-btn-outline .fc-btn--secondary{background:transparent;color:var(--fc-b2fg);border-color:var(--fc-b2)}
+.fc-btn-pill .fc-btn{border-radius:999px}
+.fc-btn:hover{filter:brightness(1.08)}.fc-btn:focus-visible{outline:2px solid var(--fc-ac);outline-offset:2px}
+/* kategóriák */
+.fc-prefs{display:grid;gap:.45rem;margin:.3rem 0}
+.fc-cat{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.6rem .75rem;border-radius:calc(var(--fc-r) / 2);background:color-mix(in srgb,var(--fc-fg) 5%,transparent);cursor:pointer;margin:0;font-weight:400}
+.fc-cat-text{display:grid}.fc-cat-text small{opacity:.75;font-size:.82rem}
+.fc-switch{position:relative;flex:0 0 auto;width:42px;height:24px}
+.fc-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.fc-slider{position:absolute;inset:0;border-radius:999px;background:color-mix(in srgb,var(--fc-fg) 25%,transparent);transition:background .2s}
+.fc-slider::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0004}
+.fc-switch input:checked+.fc-slider{background:var(--fc-ac)}.fc-switch input:checked+.fc-slider::after{transform:translateX(18px)}
+.fc-switch input:focus-visible+.fc-slider{outline:3px solid var(--fc-ac);outline-offset:2px}
+.fc-cat.is-locked{cursor:default}.fc-cat.is-locked .fc-slider{opacity:.6}
+/* újranyitó gomb */
+.fc-reopen{position:fixed;bottom:1rem;z-index:2147482000;width:44px;height:44px;border-radius:50%;border:0;padding:10px;cursor:pointer;
+  background:var(--fc-ac,#2f6fed);color:var(--fc-acfg,#fff);box-shadow:0 4px 14px #0003;opacity:.85}
+.fc-reopen:hover{opacity:1}.fc-reopen svg{width:100%;height:100%}.fc-reopen--left{left:1rem}.fc-reopen--right{right:1rem}
+/* előnézet az adminban */
+.fc-preview{position:absolute}.fc-preview.fc-modal,.fc-preview .fc-overlay{position:absolute}
+/* megjelenési animációk (beállítás: anim, animDur) */
+@keyframes fc-soft{from{opacity:0;transform:translateY(12px)}}@keyframes fc-fade{from{opacity:0}}
+@keyframes fc-up{from{opacity:.4;transform:translateY(calc(100% + 2rem))}}@keyframes fc-down{from{opacity:.4;transform:translateY(calc(-100% - 2rem))}}
+@keyframes fc-left{from{opacity:.4;transform:translateX(calc(-100% - 2rem))}}@keyframes fc-right{from{opacity:.4;transform:translateX(calc(100% + 2rem))}}
+@keyframes fc-zoom{from{opacity:0;transform:scale(.85)}}
+@keyframes fc-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.04)}80%{transform:scale(.98)}100%{transform:none}}
+@keyframes fc-flip{from{opacity:0;transform:perspective(900px) rotateX(-75deg)}}
+@keyframes fc-blur{from{opacity:0;filter:blur(14px);transform:scale(1.04)}}
+@keyframes fc-gone{to{opacity:0;transform:translateY(10px) scale(.98)}}
+.fc-anim-fade .fc-box{animation-name:fc-fade}.fc-anim-zoom .fc-box{animation-name:fc-zoom}.fc-anim-blur .fc-box{animation-name:fc-blur}
+.fc-anim-pop .fc-box{animation-name:fc-pop;animation-timing-function:ease-out}
+.fc-anim-flip .fc-box{animation-name:fc-flip;transform-origin:50% 100%}.fc-anim-flip.fc-bar-top .fc-box{transform-origin:50% 0}
+/* becsúszás a legközelebbi képernyőszélről */
+.fc-anim-slide .fc-box{animation-name:fc-up}.fc-anim-slide.fc-bar-top .fc-box{animation-name:fc-down}
+/* becsúszás oldalról: a bal oldali doboz balról, minden más jobbról */
+.fc-anim-side .fc-box{animation-name:fc-right}.fc-anim-side.fc-box-left .fc-box{animation-name:fc-left}
+.fc-anim-none .fc-box,.fc-anim-none .fc-overlay{animation:none}
+/* eltűnés */
+.fc-root.fc-out{pointer-events:none}
+.fc-root.fc-out .fc-box{animation:fc-gone calc(var(--fc-ad) * .6) ease-in both}.fc-root.fc-out .fc-overlay{animation:fc-fade calc(var(--fc-ad) * .6) ease-in reverse both}
+@media (max-width:720px){.fc-bar-bottom .fc-box,.fc-bar-top .fc-box{grid-template-columns:1fr}.fc-bar-bottom .fc-actions,.fc-bar-top .fc-actions{grid-column:1;grid-row:auto}
+  .fc-actions .fc-btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.fc-root .fc-box,.fc-root .fc-overlay{animation:none!important}}
+.fc-box-left .fc-btn,.fc-box-right .fc-btn,.fc-modal .fc-btn{flex:1 1 auto}.fc-btn--secondary{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc-b2fg) 12%,transparent)}
+.fc-prefs[hidden]{display:none}

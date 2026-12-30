@@ -1,0 +1,94 @@
+/* FlowCMS szerkesztő-vászon: csak a szerkesztőben töltődik be, a kész oldalon soha. */
+:root{--flow-accent:#7c3aed;--flow-accent-soft:#7c3aed22}
+.flow-editing body{min-height:100vh}
+.flow-editing a{cursor:text}
+.flow-block{position:relative;border-radius:4px;transition:outline-color .12s}
+.flow-block.is-hover{outline:1px dashed var(--flow-accent);outline-offset:4px}
+.flow-block.is-selected{outline:2px solid var(--flow-accent);outline-offset:4px}
+.flow-block.is-dragging{opacity:.3}
+.flow-edit{outline:none;cursor:text}
+.flow-edit:focus{background:var(--flow-accent-soft);border-radius:3px;box-shadow:0 0 0 4px var(--flow-accent-soft)}
+.flow-is-empty::before{content:attr(data-ph);color:#9aa3b2;pointer-events:none}
+.flow-root{min-height:40vh;padding-bottom:3rem}
+.flow-col{min-height:5rem;border-radius:6px}
+.flow-editing .flow-col{outline:1px dashed #d5d9e2;outline-offset:2px}
+.flow-empty{border:2px dashed #cfd5e0;border-radius:10px;color:#8a93a3;text-align:center;padding:2rem 1rem;font:14px/1.4 system-ui,sans-serif}
+.flow-col .flow-empty{padding:1.25rem .5rem}
+.flow-marker{height:4px;background:var(--flow-accent);border-radius:2px;margin:-2px 0;box-shadow:0 0 0 3px var(--flow-accent-soft)}
+.flow-ph{background:repeating-linear-gradient(45deg,#f1f3f7,#f1f3f7 10px,#e8ebf1 10px,#e8ebf1 20px);color:#6b7385;border-radius:8px;padding:3rem 1rem;text-align:center;font:14px/1.4 system-ui,sans-serif}
+.flow-editing .b-spacer{background:repeating-linear-gradient(0deg,transparent,transparent 6px,#eef0f5 6px,#eef0f5 7px)}
+.flow-editing .b-quote cite.flow-is-empty{opacity:.6}
+.flow-block:not(.is-selected) .b-quote cite.flow-is-empty{display:none}
+
+/* lebegő eszközsáv és formázó sáv */
+.flow-tools,.flow-fmt{position:absolute;z-index:1000;display:flex;align-items:center;gap:1px;background:var(--flow-accent);color:#fff;border-radius:6px 6px 0 0;padding:2px;font:12px/1 system-ui,sans-serif;box-shadow:0 2px 8px #0003}
+.flow-tools[hidden],.flow-fmt[hidden]{display:none}
+.flow-tools button,.flow-fmt button{all:unset;cursor:pointer;padding:5px 7px;border-radius:4px;color:#fff;font:13px/1 system-ui,sans-serif}
+.flow-tools button:hover,.flow-fmt button:hover,.flow-fmt button.on{background:#ffffff33}
+.flow-tools button:disabled{opacity:.35;cursor:default}
+.flow-handle{cursor:grab;padding:4px 6px;font-size:15px;line-height:1;border-radius:4px;-webkit-user-drag:element;user-select:none}.flow-handle:hover{background:#ffffff33}
+.flow-tools-label{padding:0 6px;font-weight:600;white-space:nowrap}
+.flow-fmt{border-radius:6px;background:#1f2430}
+.flow-link{all:unset;background:#fff;color:#1f2430;border-radius:4px;padding:4px 6px;margin-left:4px;min-width:14rem;font:13px system-ui,sans-serif}
+.flow-tools.is-faded{opacity:0;pointer-events:none}
+.flow-link[hidden]{display:none}
+.flow-ph-btn{all:unset;cursor:pointer;margin-top:.75rem;display:inline-block;background:var(--flow-accent);color:#fff;padding:.5rem .9rem;border-radius:6px;font:600 14px system-ui,sans-serif}
+/* Formázó sáv: bekezdés/címsor és betűtípus választó */
+.flow-fmt-text{display:inline-flex;align-items:center;gap:3px}.flow-fmt-text[hidden]{display:none}
+.flow-fmt select{font:12px/1.2 system-ui,sans-serif;color:#fff;background:#ffffff1f;border:1px solid #ffffff33;border-radius:4px;padding:3px 4px;max-width:10rem;cursor:pointer}
+.flow-fmt select option{color:#1d2330;background:#fff}
+.flow-fmt-sep{width:1px;align-self:stretch;background:#ffffff33;margin:2px 3px}
+/* Sablonrészek a vásznon: a szerkesztett rész kiemelve, a többi csak megjelenik */
+.flow-editing .flow-part-edit{outline:2px dashed #7c3aed;outline-offset:-2px;position:relative}
+.flow-editing .flow-part-edit>.part-inner{min-height:4rem}
+.flow-editing .flow-part-edit::before{content:"Szerkesztés alatt";position:absolute;right:.5rem;top:.35rem;font:600 11px/1 system-ui,sans-serif;color:#fff;background:#7c3aed;padding:3px 6px;border-radius:4px;z-index:5;pointer-events:none}
+.flow-editing [data-part]:not(.flow-part-edit){position:relative}
+.flow-editing [data-part]:not(.flow-part-edit):hover::after{content:"Közös rész – a Megjelenés menüben szerkeszthető";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#7c3aed14;color:#5b21b6;font:600 12px/1.2 system-ui,sans-serif;pointer-events:none;outline:1px dashed #7c3aed80;outline-offset:-1px}
+.flow-part-sample{opacity:.45;border:2px dashed #c4c9d4;border-radius:12px;padding:2rem;margin:1.5rem 0;text-align:center}
+.flow-editing .site-part .flow-col{min-height:2.5rem}
+/* ragadós fejléc: „csak fent” / „csak görgetve” elemek – a nem aktuális állapothoz tartozó rejtve (kijelölve halványan látszik) */
+.flow-vis-top::before,.flow-vis-scrolled::before{content:attr(data-vis-label);position:absolute;top:-.95rem;left:0;z-index:3;font:600 10px/1 system-ui,sans-serif;
+  background:#7c3aed;color:#fff;padding:2px 5px;border-radius:3px;pointer-events:none;white-space:nowrap}
+.flow-part-edit.is-scrolled .flow-vis-top:not(.is-selected),.flow-part-edit:not(.is-scrolled) .flow-vis-scrolled:not(.is-selected){display:none}
+.flow-part-edit.is-scrolled .flow-vis-top.is-selected,.flow-part-edit:not(.is-scrolled) .flow-vis-scrolled.is-selected{opacity:.4}
+/* táblázat szerkesztése: minden cella írható */
+.flow-table th,.flow-table td{min-width:3rem;outline:0;cursor:text}
+.flow-table th:focus,.flow-table td:focus{box-shadow:inset 0 0 0 2px var(--flow-accent)}
+.flow-table td.flow-is-empty::before,.flow-table th.flow-is-empty::before{content:'';}
+/* kép a szövegben: kijelölés és saját eszközsáv */
+.flow-rich img{cursor:pointer}
+.flow-img-sel{outline:3px solid var(--flow-accent);outline-offset:2px}
+.flow-imgbar{position:absolute;z-index:1001;display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:min(40rem,94vw);background:#1f2430;color:#fff;border-radius:6px;padding:4px;box-shadow:0 2px 8px #0003;font:12px/1 system-ui,sans-serif}
+.flow-imgbar[hidden]{display:none}
+.flow-imgbar-group{display:inline-flex;gap:1px;background:#ffffff14;border-radius:4px;padding:1px}
+.flow-imgbar button{all:unset;cursor:pointer;padding:5px 7px;border-radius:4px;color:#fff;font:12px/1 system-ui,sans-serif;white-space:nowrap}
+.flow-imgbar button:hover,.flow-imgbar button.on{background:#ffffff33}
+.flow-imgbar-alt{all:unset;background:#fff;color:#1f2430;border-radius:4px;padding:4px 6px;min-width:12rem;flex:1;font:12px system-ui,sans-serif}
+.b-image .flow-ph{min-width:14rem}
+.is-editor .b-hs-panel .flow-hs-label{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:6px;background:#5b5bd6;color:#fff;font:600 12px/1.6 system-ui,sans-serif}
+/* 0.48: lenyíló tartalom a szerkesztőben */
+.b-unfold.is-editor .flow-uf-body{position:relative;max-height:none;overflow:hidden}
+.flow-uf-cut{position:absolute;left:0;right:0;height:0;border-top:2px dashed #5b5bd6;pointer-events:none;z-index:5}
+.flow-uf-cut span{position:absolute;right:0;top:-1.35rem;font:600 11px/1 system-ui,sans-serif;color:#fff;background:#5b5bd6;padding:.2rem .45rem;border-radius:4px 4px 0 0}
+.b-unfold.is-editor .b-uf-btn{pointer-events:none}
+/* 0.49: elrendezés és stílus a szerkesztőben (a .flow-block maga a .bx burok) */
+.flow-block.bx-pos-abs{position:absolute}
+.flow-block.bx-r,.flow-block.bx-h-fixed{overflow:visible}
+/* Beszúrás az elemek közé: ＋ gombok és gyorsválasztó (0.57) */
+.flow-ins{all:unset;position:absolute;z-index:1001;width:22px;height:22px;border-radius:50%;background:var(--flow-accent);color:#fff;font:600 16px/22px system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 2px #fff,0 2px 6px #0004;transition:transform .12s}
+.flow-ins:hover{transform:scale(1.18)}.flow-ins[hidden]{display:none}
+.flow-empty{position:relative}
+.flow-empty-add{all:unset;display:block;margin:.4rem auto 0;width:26px;height:26px;border-radius:50%;background:var(--flow-accent);color:#fff;font:600 16px/26px system-ui,sans-serif;text-align:center;cursor:pointer}
+.flow-col .flow-empty,.flow-list[data-depth="1"]>.flow-empty,.flow-list[data-depth="2"]>.flow-empty{cursor:pointer}
+.flow-qins{position:absolute;z-index:1002;width:300px;max-width:calc(100vw - 8px);box-sizing:border-box;background:#fff;color:#1d2330;border-radius:10px;padding:.7rem;box-shadow:0 10px 30px #0003,0 0 0 1px #0001;font:13px/1.3 system-ui,sans-serif;text-align:left;text-transform:none;letter-spacing:normal}
+.flow-qins[hidden]{display:none}
+.flow-qins-title{font-weight:600;margin:0 1.6rem .55rem 0}
+.flow-qins-x{all:unset;position:absolute;top:.45rem;right:.55rem;cursor:pointer;color:#8a93a3;padding:2px 5px;border-radius:4px}.flow-qins-x:hover{background:#f1f3f7}
+.flow-qins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.flow-qins-item{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;padding:.5rem .2rem;border-radius:7px;cursor:pointer;text-align:center;font-size:12px;border:1px solid #e6e9ef}
+.flow-qins-item:hover{border-color:var(--flow-accent);background:var(--flow-accent-soft)}
+.flow-qins-ic{font-size:17px;line-height:1;color:var(--flow-accent)}
+.flow-qins-all{all:unset;display:block;margin-top:.55rem;padding:.45rem;text-align:center;border-radius:7px;cursor:pointer;color:var(--flow-accent);font-weight:600}.flow-qins-all:hover{background:var(--flow-accent-soft)}
+.flow-ins--outer{background:#fff;color:var(--flow-accent);box-shadow:0 0 0 2px var(--flow-accent),0 2px 6px #0003}
+.flow-editing .fp-box.flow-part-edit::before{display:none}

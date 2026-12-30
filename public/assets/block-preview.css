@@ -1,0 +1,4 @@
+/* Elemválasztó előnézet: kicsinyítve jelenik meg, ezért nincs görgetés és animáció-késleltetés. */
+html,body{margin:0;overflow:hidden;background:#fff}
+.block-preview .content{max-width:none;padding:28px 36px;margin:0}
+.block-preview .fx{opacity:1!important;transform:none!important}

@@ -1,0 +1,3 @@
+# A bemutató képei nem kerülnek bele a letölthető csomagba (és így a frissítésekbe sem).
+/docs export-ignore
+/.gitattributes export-ignore

@@ -1,0 +1,9 @@
+# Ha a tárhelyen a dokumentum gyökér nem állítható a public/ mappára,
+# ez minden kérést oda irányít, és semmi mást nem enged ki a repóból.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>

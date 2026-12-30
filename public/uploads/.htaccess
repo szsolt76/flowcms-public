@@ -1,0 +1,8 @@
+# Feltöltött fájlok: semmilyen szkript nem futhat innen.
+Options -ExecCGI -Indexes
+<FilesMatch "\.(php|phtml|phar|php\d|pht|cgi|pl|py|sh|asp|aspx|jsp|html?|svg|shtml)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
