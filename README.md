@@ -100,11 +100,11 @@ fájljaidhoz és a tartalmadhoz nem nyúl.
 A webáruház, az időpontfoglaló és a tudásbázis kódja nincs ebben a tárolóban: a licenckulcs mellé külön ZIP-csomagban
 kapod. Telepítése:
 
-1. Csomagold ki: egy `pro` és egy `public` mappa lesz benne.
-2. Másold mindkettőt a FlowCMS mappájába. A `public` a meglévővel egyesül, abból semmit ne törölj.
-3. Add meg a licenckulcsot az Admin → **Beállítások → Licenc** oldalon. Az adatbázis magától kiegészül.
+1. Add meg a licenckulcsot az Admin → **Beállítások → Licenc** oldalon.
+2. Ugyanitt a **Pro csomag feltöltése** résznél válaszd ki a ZIP-fájlt, kicsomagolás nélkül.
 
-A FlowCMS frissítései a kiegészítőhöz és az adataihoz nem nyúlnak. A kiegészítő új verzióját ugyanígy kell felmásolni.
+A FlowCMS ellenőrzi, hogy a csomag eredeti-e, telepíti, és kiegészíti az adatbázist. A kiegészítő új verzióját ugyanígy
+kell feltölteni. A FlowCMS saját frissítései a kiegészítőhöz és az adataihoz nem nyúlnak.
 
 ## Parancssor
 

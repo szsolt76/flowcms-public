@@ -47,14 +47,19 @@ $left = $lic->daysLeft();
     </div>
     <?php if ($proOutdated): ?><p class="update-warn">⚠ A telepített Pro kiegészítő nem ehhez a FlowCMS-verzióhoz való, ezért a funkciói szünetelnek. Az adatok megmaradtak; másold fel a kiegészítő új verzióját.</p><?php endif ?>
     <p class="muted">Webáruház, időpontfoglaló és tudásbázis egy csomagban, 1 domain vagy Korlátlan licenccel. A csomagot (flowcms-pro-….zip) a FlowSofttól kapod.</p>
-    <details class="update-notes"<?= $lic->isPaid() && (!$pro || $proOutdated) ? ' open' : '' ?>><summary><?= $pro ? 'Frissítés új csomagból' : 'Telepítés' ?></summary><div>
-      <ol class="lic-list">
-        <li>Csomagold ki a ZIP-fájlt: egy <code>pro</code> és egy <code>public</code> mappa lesz benne.</li>
-        <li>Másold mindkettőt a tárhelyen a FlowCMS mappájába (ahol a <code>VERSION</code> fájl van). A <code>public</code> mappa a meglévővel egyesül, abból semmit ne törölj.</li>
-        <li>Töltsd újra az admin felületet: az adatbázis magától kiegészül, és a menüben megjelennek az új funkciók.</li>
-      </ol>
-      <p class="small">A FlowCMS frissítései a Pro kiegészítőhöz és az adataihoz nem nyúlnak.</p>
-    </div></details>
+    <?php if (!$lic->isPaid()): ?>
+      <p class="muted small">A telepítéshez előbb add meg a licenckulcsot.</p>
+    <?php elseif (isset($me) && $me->isAdmin()): ?>
+      <?php foreach ($proProblems as $p): ?><p class="update-warn">⚠ <?= $e($p) ?></p><?php endforeach ?>
+      <form class="lic-form lic-upload" method="post" action="<?= $attr($admin . '/licence/pro') ?>" enctype="multipart/form-data">
+        <?= Csrf::field() ?>
+        <label><?= $pro ? 'Új verzió csomagja' : 'Pro csomag' ?><input type="file" name="package" accept=".zip,application/zip" required></label>
+        <button type="submit"<?= $proProblems ? ' disabled' : '' ?>><?= $pro ? 'Feltöltés és frissítés' : 'Pro csomag feltöltése' ?></button>
+      </form>
+      <p class="muted small">Az eredeti ZIP-fájlt válaszd ki, kicsomagolás nélkül (feltöltési korlát: <?= $e($proMax) ?>). A FlowCMS ellenőrzi, hogy a FlowSoft kiadott csomagja-e, majd telepíti. Az adataid megmaradnak.</p>
+    <?php else: ?>
+      <p class="muted small">A Pro kiegészítőt adminisztrátor telepítheti.</p>
+    <?php endif ?>
   </div>
 
   <div class="lic-grid">

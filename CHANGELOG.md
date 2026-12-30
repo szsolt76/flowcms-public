@@ -3,6 +3,10 @@
 A FlowCMS kiadásai. Az új kiadást az admin felület (Beállítások › Frissítés) ajánlja fel és telepíti.
 A verziószám felépítése: `FŐ.MELLÉK.JAVÍTÁS`; a kiadások címkéje `v` betűvel kezdődik (pl. `v1.0.0`).
 
+## 1.1.0 – 2026-12-30
+- A Pro kiegészítő az admin felületről telepíthető és frissíthető: a kapott ZIP-fájlt a Beállítások › Licenc oldalon kell feltölteni, FTP nem kell hozzá.
+- A FlowCMS telepítés előtt ellenőrzi, hogy a csomag eredeti és ehhez a verzióhoz való.
+
 ## 1.0.0 – 2026-12-30
 Az első nyilvános kiadás.
 - Élő, húzd-és-ejtsd szerkesztő több mint 70 elemmel, korábbi változatokkal és időzített közzététellel.

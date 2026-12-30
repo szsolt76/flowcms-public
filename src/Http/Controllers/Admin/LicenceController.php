@@ -10,6 +10,8 @@ use Flow\Core\Response;
 use Flow\Core\Settings;
 use Flow\Licence\Licence;
 use Flow\Security\Session;
+use Flow\Update\ProInstaller;
+use Flow\Update\UpdateException;
 
 /** Admin → Beállítások → Licenc: a licenckulcs megadása, állapota, eltávolítása. */
 final class LicenceController
@@ -34,6 +36,8 @@ final class LicenceController
             'version' => App::version(),
             'pro' => Pro::info(),
             'proOutdated' => Pro::outdated(),
+            'proProblems' => $this->installer()->preflight(),
+            'proMax' => (string)ini_get('upload_max_filesize'),
         ];
         Session::forget('flash');
         return Response::html($this->app->view()->render('admin-licence', $data));
@@ -43,6 +47,30 @@ final class LicenceController
     {
         $res = $this->licence->save((string)$r->input('key', ''));
         return $this->back($res['ok'] ? 'success' : 'error', $res['msg']);
+    }
+
+    /** A feltöltött Pro csomag telepítése vagy frissítése (csak a kiadott, változatlan csomag; lásd ProInstaller). */
+    public function installPro(Request $r): Response
+    {
+        $f = $r->files('package')[0] ?? null;
+        if ($f === null || $f['error'] === UPLOAD_ERR_NO_FILE) return $this->back('error', 'Válaszd ki a Pro csomagot (flowcms-pro-….zip).');
+        if (in_array($f['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) return $this->back('error', 'A fájl nagyobb a szerver feltöltési korlátjánál (upload_max_filesize).');
+        if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) return $this->back('error', 'A feltöltés nem sikerült, próbáld újra.');
+        try {
+            $had = Pro::info() !== null;
+            $v = $this->installer()->install($f['tmp_name']);
+            return $this->back('success', $had ? "A Pro kiegészítő frissült: {$v}." : "A Pro kiegészítő telepítve ({$v}). A webáruház, az időpontfoglaló és a tudásbázis a menüben van.");
+        } catch (UpdateException $e) {
+            return $this->back('error', $e->getMessage());
+        } catch (\Throwable $t) {
+            error_log('[FlowCMS pro] ' . $t);
+            return $this->back('error', 'A telepítés váratlan hibával leállt; a részletek a PHP hibanaplóban vannak.');
+        }
+    }
+
+    private function installer(): ProInstaller
+    {
+        return new ProInstaller($this->app->root, new Settings($this->app->db()), $this->licence);
     }
 
     public function remove(Request $r): Response

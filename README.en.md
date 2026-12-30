@@ -90,11 +90,11 @@ Your settings, uploads and content are left alone.
 The code of the online shop, appointment booking and knowledge base is not in this repository. You receive it as a
 separate ZIP file along with your licence key. To install it:
 
-1. Unpack it: it contains a `pro` and a `public` folder.
-2. Copy both into your FlowCMS folder. `public` merges with the existing one, so do not delete anything from it.
-3. Enter your licence key under **Beállítások → Licenc** (Settings → Licence). The database is extended automatically.
+1. Enter your licence key under **Beállítások → Licenc** (Settings → Licence).
+2. On the same page, choose the ZIP file in the Pro section and upload it. Do not unpack it.
 
-FlowCMS updates leave the add-on and its data alone. New versions of the add-on are copied over the same way.
+FlowCMS checks that the package is genuine, installs it and extends the database. New versions of the add-on are uploaded
+the same way. FlowCMS's own updates leave the add-on and its data alone.
 
 ## Licence
 

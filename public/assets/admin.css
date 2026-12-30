@@ -986,7 +986,7 @@ legend .site-reset{float:right;font-weight:500;margin-left:.75rem}
 .lic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1rem;margin-top:1rem}
 .licence-page .card{max-width:none}.lic-form{display:grid;gap:.6rem;align-content:start}.lic-form label{display:grid;gap:.25rem;font-weight:500}
 .lic-form textarea{width:100%;font-family:ui-monospace,monospace;font-size:.8rem;word-break:break-all;font-weight:400}.lic-form button{justify-self:start}.lic-form h2,.lic-tiers h2{margin-top:0}
-.lic-pro{margin-top:1rem}
+.lic-pro{margin-top:1rem}.lic-upload{margin:.8rem 0}
 .lic-list{margin:.4rem 0 .8rem;padding-left:1.1rem;line-height:1.6}
 .lic-foot.is-bad{color:var(--bad)}
 /* süti-kezelés: adatkezelési oldal, minta, animáció (0.66) */

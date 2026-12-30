@@ -296,7 +296,7 @@ final class Updater
         return $p !== '' && is_file($p) ? $p : null;
     }
 
-    private function flushStatic(): void
+    public function flushStatic(): void
     {
         foreach (self::listFiles($this->root . '/public/static') as $f) @unlink($f);
     }
@@ -322,7 +322,7 @@ final class Updater
     }
 
     /** Atomikus csere: ideiglenes fájl ugyanabban a mappában, majd átnevezés. */
-    private static function place(string $src, string $dst): void
+    public static function place(string $src, string $dst): void
     {
         self::mkdir(dirname($dst));
         $tmp = $dst . '.flow-tmp-' . bin2hex(random_bytes(4));
@@ -332,7 +332,7 @@ final class Updater
     }
 
     /** @return list<string> */
-    private static function listFiles(string $dir): array
+    public static function listFiles(string $dir): array
     {
         if (!is_dir($dir)) return [];
         $out = [];
@@ -341,12 +341,12 @@ final class Updater
         return $out;
     }
 
-    private static function mkdir(string $dir): void
+    public static function mkdir(string $dir): void
     {
         if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) throw new UpdateException('A mappa nem hozható létre: ' . $dir);
     }
 
-    private static function rrmdir(string $dir): void
+    public static function rrmdir(string $dir): void
     {
         if (!is_dir($dir) || is_link($dir)) return;
         $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);

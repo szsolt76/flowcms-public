@@ -332,6 +332,8 @@ final class App
             $lic = fn() => new \Flow\Http\Controllers\Admin\LicenceController($this, $admin);
             $router->get($admin . '/licence', $guard(fn($r) => $lic()->page($r), 'settings'));
             $router->post($admin . '/licence/save', $guard(fn($r) => $lic()->save($r), 'settings'));
+            // PHP-kódot telepít: csak adminisztrátor
+            $router->post($admin . '/licence/pro', $guard(fn($r) => $lic()->installPro($r), '*'));
             $router->post($admin . '/licence/remove', $guard(fn($r) => $lic()->remove($r), 'settings'));
             $upd = fn() => new \Flow\Http\Controllers\Admin\UpdateController($this, $admin);
             $router->get($admin . '/update', $guard(fn($r) => $upd()->page($r), 'update'));
